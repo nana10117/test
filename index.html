@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ガチャゲーム</title>
+
+<style>
+body{
+    font-family: sans-serif;
+    text-align: center;
+    background: linear-gradient(#0f2027,#203a43,#2c5364);
+    color:white;
+}
+
+h1{
+    margin-top:40px;
+}
+
+#result{
+    margin-top:40px;
+    font-size:40px;
+    font-weight:bold;
+}
+
+button{
+    margin-top:30px;
+    padding:15px 40px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    background:#ffd700;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ffcc00;
+}
+
+.common{color:#cccccc;}
+.rare{color:#4fc3f7;}
+.super{color:#ba68c8;}
+.ultra{color:#ff7043;}
+.legend{color:#ffd700;}
+</style>
+</head>
+
+<body>
+
+<h1>🎰 ガチャゲーム</h1>
+
+<button onclick="gacha()">ガチャを引く</button>
+
+<div id="result">ボタンを押してガチャ！</div>
+
+<script>
+
+function gacha(){
+
+    let r = Math.random()*100;
+    let text = "";
+    let className="";
+
+    if(r < 50){
+        text="★1 コモン";
+        className="common";
+    }
+    else if(r < 80){
+        text="★2 レア";
+        className="rare";
+    }
+    else if(r < 95){
+        text="★3 スーパーレア";
+        className="super";
+    }
+    else if(r < 99){
+        text="★4 ウルトラレア";
+        className="ultra";
+    }
+    else{
+        text="★5 レジェンダリー!!!";
+        className="legend";
+    }
+
+    let result=document.getElementById("result");
+    result.className=className;
+    result.textContent=text;
+
+}
+
+</script>
+
+</body>
+</html>
